@@ -6,3 +6,4 @@ dist/
 outsider-reports/
 .pytest_cache/
 .ruff_cache/
+tmp/

@@ -38,7 +38,7 @@ def test_outsider_reads_its_own_file(rel, tmp_path):
         cwd=tmp_path, env=env, capture_output=True, text=True, check=False,
     )
     assert proc.returncode == 0, proc.stderr
-    report = sorted(out.glob(f"outsider-{label}-*.md"))[-1]
+    report = max(out.glob(f"outsider-{label}-*.md"))
     obs = tools.parse_observation(report.read_text(encoding="utf-8"))
     assert obs.source == f"file:{Path(rel).name}"
     print(f"DOGFOOD {rel} {obs.derived_verdict} s3={obs.s3} s4={obs.s4}")
