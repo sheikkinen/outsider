@@ -24,6 +24,7 @@ The `gh` CLI is needed only for pull requests.
 
 ```bash
 outsider read path/to/file.md                 # one report
+outsider read path/to/file.md --label name    # label used in the report's file name
 outsider read --pr 42 --repo owner/name       # a PR's title and body
 outsider read --pr 42 --repo owner/name --comment   # and post the report on the PR
 outsider selftest                             # six canaries vs. pre-written verdicts
@@ -52,7 +53,9 @@ four sections:
 
 The reader is strict and not repeatable: the same file can get five items
 in one run and none in the next. Treat a report as advice. Run it once per
-file, and do not keep rerunning until it says YES.
+file, and do not keep rerunning until it says YES. A better use of repeated
+runs is the loop described in the dogfood record below: read the section-3
+items, explain the real gaps in the file, then run again.
 
 A model text that does not follow the four-section format is rejected and no
 report is written; the command exits 1. The written report is also checked
@@ -70,6 +73,7 @@ version, counts) before it is accepted.
 | `outsider/adapter/prompts/outsider.yaml` | the reader's prompt |
 | `outsider/skill/outsider-view/` | agent skill (`SKILL.md`) and its contract (`doctrine.md`: what the reader may see, how the verdict is derived, what the tool is not) |
 | `outsider/fixtures/` | canary inputs and their expectations, written before each run |
+| `tests/` | unit tests (fakes stand in for the model and `gh`) and the live acceptance test |
 | `MANIFEST.yaml` | where this came from and what changed |
 
 ## Tests
