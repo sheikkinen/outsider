@@ -1,4 +1,11 @@
-"""AC-1: the package carries no host-repository coupling."""
+"""Acceptance criterion 1 (portability): shipped files name no host repository.
+
+The forbidden names are those of the repositories this package was extracted
+from: the csap repository (customer-service-agent-platform, GitHub org
+terveystalo), the yamlgraph repository (owner sheikkinen, feature requests
+under yamlgraph/feature-requests), the `.github` directory where the old skill
+lived, and REPO_ROOT, the old shell wrapper's repository-root variable.
+"""
 
 from __future__ import annotations
 

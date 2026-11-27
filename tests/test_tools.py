@@ -1,4 +1,7 @@
-"""Typed report boundary, derived verdict and observation marker (ported from csap NC-598)."""
+"""Typed report boundary, derived verdict and observation marker.
+
+Ported from the reader tests of feature request NC-598 in the csap repository.
+"""
 
 from __future__ import annotations
 

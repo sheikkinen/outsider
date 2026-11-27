@@ -1,4 +1,13 @@
 # Where this package comes from, and what changed on the way.
+# Glossary:
+#   yamlgraph FR-NNN, csap NC-NNN: feature-request ids in the two source repositories
+#     (yamlgraph: the graph runtime; csap: customer-service-agent-platform).
+#   verdict rule: YES iff section 3 has <= 2 items and section 1 has no hedge phrase.
+#   hedge list: "does not say", "something called", "not stated", "cannot tell".
+#   caps 8/10: maximum items in report sections 3 and 4.
+#   s3, s4: the item counts of sections 3 and 4, recorded in the marker.
+#   verify by artifact: the report file and its marker are validated; the child exit code is ignored.
+#   canaries: fixture inputs whose expected verdicts are written before each run (fixtures/EXPECTATIONS.md).
 package: outsider
 version: 0.1.0
 

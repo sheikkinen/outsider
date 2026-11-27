@@ -88,4 +88,40 @@ repository except the canary inputs (the selftest covers those). Every run
 must produce a valid report; any rejected model text fails it. The results
 are below.
 
-_Not yet run._
+Run 2026-11-27T11:05–11:10Z, `gpt-6.2-sol`, package 0.1.0 at commit
+`a066410`: **18 of 18 files produced a valid report; acceptance test passed.**
+One run per file. Glosses were added afterwards and nothing was rerun.
+
+| File | Verdict | s3 | s4 | Section-3 disposition |
+|---|---|---|---|---|
+| `.gitignore` | NO | 1 | 2 | glossed: what writes `outsider-reports/` |
+| `MANIFEST.yaml` | NO | 8 | 4 | all 8 glossed in a header glossary (ids, rule, hedges, caps, s3/s4, canaries) |
+| `README.md` | YES | 1 | 3 | accepted: `doctrine.md` (A) |
+| `outsider/__init__.py` | YES | 1 | 2 | accepted: "context-free reader" is the package's definition, explained in README |
+| `outsider/adapter/graph.yaml` | NO | 5 | 6 | accepted: prompt, `outsider.cli`, `outsider.tools`, step functions (A) |
+| `outsider/adapter/prompts/outsider.yaml` | NO | 0 | 2 | nothing to gloss; NO came from a hedge in section 1 |
+| `outsider/cli.py` | NO | 8 | 3 | accepted: verdict, s3/s4, graph, prompt, parser, skill (A) |
+| `outsider/gh.py` | NO | 4 | 4 | glossed `PLACEHOLDER` at its definition; rest accepted (A) |
+| `outsider/skill/outsider-view/SKILL.md` | YES | 1 | 5 | accepted: `doctrine.md` (A) |
+| `outsider/skill/outsider-view/doctrine.md` | NO | 1 | 3 | accepted: "the graph" (A) |
+| `outsider/tools.py` | NO | 2 | 4 | accepted: `outsider_result`, `yamlgraph` (A); NO came from a hedge |
+| `pyproject.toml` | NO | 6 | 5 | accepted: package-data globs and entry point (A) |
+| `tests/conftest.py` | NO | 4 | 3 | accepted (A, B) |
+| `tests/test_cli.py` | NO | 6 | 5 | accepted (A, B) |
+| `tests/test_dogfood.py` | NO | 7 | 3 | accepted (A) |
+| `tests/test_gh.py` | NO | 7 | 4 | accepted (A, B) |
+| `tests/test_portability.py` | NO | 8 | 4 | all 8 glossed in the docstring (AC-1, the forbidden host names) |
+| `tests/test_tools.py` | NO | 4 | 3 | glossed "csap NC-598"; rest accepted (A) |
+
+Accepted categories:
+
+- **A — defined in a sibling file.** A file read alone cannot see its imports,
+  its graph or its companion doctrine. The name is defined in the file listed
+  under Layout. Copying those definitions into every file would only duplicate
+  them.
+- **B — test fixture.** `env`, `VALID_REPORT`, `record.json` and the `FAKE_*`
+  variables are defined in `tests/conftest.py`.
+
+What this shows: the reader works on code, config and prose. On code it
+mostly flags cross-module names. On prose it flags genuinely opaque project
+identifiers, which is the case the MANIFEST and portability glosses fixed.

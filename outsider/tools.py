@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field, field_validator
 MAX_S3 = 8
 MAX_S4 = 10
 HEDGES = ("does not say", "something called", "not stated", "cannot tell")
-PLACEHOLDER = "-"
+PLACEHOLDER = "-"  # the ref of an input that has no git SHA
 HEADINGS = (
     "## 1. In my own words",
     "## 2. Could I act on this file from its text alone?",
@@ -36,7 +36,7 @@ _TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 _SOURCE = re.compile(r"^(?:file:[^/\\\s|]+|gh:[\w.-]+/[\w.-]+#\d+)$")
 _MARKER_PREFIX = "<!-- outsider reader | "
 _MARKER_LINE = re.compile(r"^<!-- outsider reader \| (.*) -->$", re.MULTILINE)
-# marker key -> Observation field, in marker order
+# marker key -> Observation field, in marker order; s3/s4 = item counts of sections 3/4
 MARKER_FIELDS = (
     ("ts", "ts"),
     ("source", "source"),
