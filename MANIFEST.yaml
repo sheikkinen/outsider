@@ -1,0 +1,34 @@
+# Where this package comes from, and what changed on the way.
+package: outsider
+version: 0.1.0
+
+lineage:
+  origin: the yamlgraph outsider reader (yamlgraph FR-995, FR-1004)
+  copied_from: the csap outsider-view bundle (NC-598, NC-599), csap commit bb2580c0
+  copied:
+    - skill doctrine and SKILL.md     -> outsider/skill/outsider-view/ (rewritten for any file)
+    - adapter graph and prompt        -> outsider/adapter/ (prompt rewritten kind-neutral)
+    - adapter tools module            -> outsider/tools.py (core) + outsider/gh.py (GitHub)
+    - bash wrapper scripts/outsider.sh -> outsider/cli.py (same lock, clean child dir, verify by artifact)
+    - PR canaries and EXPECTATIONS    -> outsider/fixtures/ (unchanged; revision 3 appended)
+    - reader and wrapper tests        -> tests/ (ported to the new headings and marker)
+
+changes:
+  input: one file (document or code) instead of a PR title and body; a PR is one optional source
+  prompt_sees: the file text and its base name only
+  section_2: "Could I act on this file from its text alone?" (was: decide whether to merge)
+  section_4: "What a reader would still need" (was: what a merge decision would still need)
+  marker: ts | source | ref | input | model | prompt | tool | verdict | s3 | s4
+    source: file:<basename> or gh:<owner/repo>#<n>
+    ref: git blob SHA of the file, or the PR head SHA
+    tool: the package version (was: the host repository commit)
+  locations: graph, prompt, skill and canaries are package data; nothing reads a host repository
+  output: $OUTSIDER_OUT (default ./outsider-reports/) holds reports, logs and the lock
+  dropped: the pre-FR-1004 three-field marker (no reports in the new format predate it)
+  unchanged: verdict rule, hedge list, caps 8/10, fail-closed parsing, model pin gpt-6.2-sol
+
+dependencies:
+  yamlgraph: ">=0.6.8"   # graph runtime; the copilot node runs the Copilot CLI
+  pydantic: ">=2.0"
+  runtime_tools: [copilot]   # authenticated Copilot CLI with access to the pinned model
+  optional_tools: [gh]       # only for --pr, --comment and count

@@ -1,0 +1,40 @@
+[project]
+name = "outsider"
+version = "0.1.0"
+description = "A context-free reader: reports what an outsider can and cannot understand from one file."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "yamlgraph>=0.6.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+outsider = "outsider.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["outsider*"]
+
+[tool.setuptools.package-data]
+outsider = [
+    "adapter/*.yaml",
+    "adapter/prompts/*.yaml",
+    "fixtures/*",
+    "skill/outsider-view/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: calls the real model through the Copilot CLI; run with -m live"]
+
+[tool.ruff]
+target-version = "py311"

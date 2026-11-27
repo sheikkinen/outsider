@@ -1,0 +1,66 @@
+# The reader runs from a fresh directory outside any repository (outsider.cli does
+# this) and has no file or tool grants: a reader who can open files is not an outsider.
+version: "1.0"
+name: outsider-adapter
+prompts_relative: true
+prompts_dir: prompts
+
+state:
+  input_path: str
+  file_name: str
+  report_path: str
+  model: str
+  # Observation fields: consumed only by finalize_report, never by the prompt.
+  source: str
+  ref: str
+  prompt_digest: str
+  tool_version: str
+  file_text: str
+  outsider_result: dict
+  report: dict
+
+tools:
+  read_input:
+    type: python
+    module: outsider.tools
+    function: read_input
+    description: "Read the input file."
+  finalize_report:
+    type: python
+    module: outsider.tools
+    function: finalize_report
+    description: "Parse the outsider report and write the derived report."
+
+nodes:
+  read_input:
+    type: python
+    tool: read_input
+    state_key: file_text
+    on_error: fail
+  outsider:
+    type: copilot
+    backend: cli
+    cli_flags:
+      model: gpt-6.2-sol
+    prompt: outsider
+    variables:
+      file_name: "{state.file_name}"
+      file_text: "{state.file_text}"
+    state_key: outsider_result
+    timeout: 600
+    on_error: fail
+  finalize_report:
+    type: python
+    tool: finalize_report
+    state_key: report
+    on_error: fail
+
+edges:
+  - from: START
+    to: read_input
+  - from: read_input
+    to: outsider
+  - from: outsider
+    to: finalize_report
+  - from: finalize_report
+    to: END
