@@ -29,8 +29,12 @@ htmlcov/
 .tox/
 .nox/
 
-# default output directory of the `outsider` command ($OUTSIDER_OUT)
+# default output directory of this project's `outsider` command (run as `outsider read FILE`;
+# it writes one report per run there; the environment variable $OUTSIDER_OUT overrides it).
+# Each report is a Markdown file holding the reader's four-section answer about one file.
+# Audience: contributors to this repository, who run the command locally.
 outsider-reports/
+# local scratch space for experiments; no code in this repository reads or writes it
 tmp/
 
 # editors / OS

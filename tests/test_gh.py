@@ -1,3 +1,18 @@
+"""Tests of outsider/gh.py with a fake `gh` command. Audience: maintainers running `pytest`.
+derived verdict: YES iff report section 3 has at most 2 items and section 1 contains none of the hedge phrases "does not say", "something called", "not stated", "cannot tell"; otherwise NO.
+marker format: <!-- outsider reader | ts | source | ref | input | model | prompt | tool | verdict | s3 | s4 -->
+Report sections: 3 = quoted words the reader could not understand, one item per phrase with a question; 4 = a checklist
+of what a reader would still need, one item per bullet. s3 and s4 in the marker are those item counts.
+`env` (tests/conftest.py) makes a temp project and output directory and swaps in the fake graph runner;
+VALID_REPORT is a model text with the four headings that parse_report accepts. The graph is
+adapter/graph.yaml.
+Terms: the reader/report/marker/s3/s4/derived verdict are defined in outsider/tools.py;
+`outsider.cli` is outsider/cli.py; the graph is outsider/adapter/graph.yaml.
+`env` and VALID_REPORT (a well-formed report text) are in tests/conftest.py; `cli.PACKAGE` is the outsider/ package directory. An Observation is a report's marker parsed into a
+record (outsider/tools.py); a PR comment counts as one when its marker names that repo and PR with a real
+head SHA (gh.is_observation_comment). s3/s4: section 3 and 4 item counts.
+"""
+
 from __future__ import annotations
 
 import stat

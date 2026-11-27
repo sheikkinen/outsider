@@ -3,6 +3,13 @@
 The core never imports this module; `gh` is needed only when it is used.
 A posted PR comment carrying a validated report is the durable observation
 of that PR; `distinct_observed_prs` counts them from the markers alone.
+
+Audience: maintainers of this package and engineers who run `outsider read` on a file and read the report it writes.
+  parse_observation   reads a report's marker into a typed Observation (outsider/tools.py);
+                      obs.ref is the marker's `ref`: the PR head SHA for a PR report.
+  PLACEHOLDER         outsider/tools.py: "-", the ref of an input with no git SHA; a report with it
+                      is not an observation of a PR.
+  "outsider reader"   the text in every marker, used to find PR comments that are reports.
 """
 
 from __future__ import annotations

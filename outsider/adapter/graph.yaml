@@ -1,3 +1,16 @@
+# The workflow the `outsider` command runs through YAMLGraph (a Python graph-runner library):
+# read the file -> ask the reader (the model) -> validate and write the report.
+# `outsider.cli` is outsider/cli.py (it starts this graph); `outsider.tools` is outsider/tools.py,
+# where the two python steps live: read_input reads the file named by input_path as UTF-8 text;
+# finalize_report parses the reader's text into a typed report, derives YES/NO, writes the report file. `prompt: outsider` selects
+# adapter/prompts/outsider.yaml, which asks the reader for four sections (its own words; could I act on
+# this; words I could not understand; what I would still need). `read_input` turns input_path into the
+# text given to the reader; `finalize_report` validates the reader's text and writes the report;
+# outsider/cli.py supplies the initial state with --var and runs this graph from an empty temp directory with
+# no path or tool grants for the model. prompt_digest = SHA-256 of the prompt text; tool_version = this
+# package's version; both are recorded in the report's marker. In the state below, `source` is file:<basename> or gh:<owner/repo>#<n>
+# and `ref` is the git blob SHA of the file (or the PR head SHA). Audience: maintainers; users start
+# it only through `outsider read`.
 # The reader runs from a fresh directory outside any repository (outsider.cli does
 # this) and has no file or tool grants: a reader who can open files is not an outsider.
 version: "1.0"

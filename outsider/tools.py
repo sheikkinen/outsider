@@ -5,6 +5,19 @@ or rejected (fail closed). The verdict is derived from the validated report,
 never taken from the model. Every rendered report carries exactly one typed
 observation marker: one HTML comment line saying what was read, by which model,
 with which prompt and tool version, and what was derived.
+
+Audience: maintainers of this package and engineers who run `outsider read` on a file and read the report it writes.
+Terms used across this package (defined in outsider/tools.py unless noted):
+  reader      the language model, run through the Copilot CLI by the graph, that sees one file's text.
+  report      the reader's four-section answer, written as a Markdown file.
+  marker      the one HTML-comment line in a report: source, ref, digests, model, verdict, s3, s4.
+  s3, s4      how many items sections 3 and 4 of the report have.
+  derived verdict  YES or NO computed in code from the report (tools.derive_verdict), never taken from the model.
+  observation the marker parsed back into a typed record (tools.Observation; tools.parse_observation).
+  the graph   outsider/adapter/graph.yaml, a YAMLGraph workflow (YAMLGraph is the Python graph-runner library this package depends on).
+  `yamlgraph` calls read_input and finalize_report as graph steps. The graph's model step stores the
+  reader's raw text under the state key `outsider_result`; finalize_report reads it from there.
+  PLACEHOLDER ("-") is the ref of an input that has no git SHA.
 """
 
 from __future__ import annotations

@@ -1,4 +1,10 @@
-"""Acceptance criterion 1 (portability): shipped files name no host repository.
+"""Acceptance criterion 1 (AC-1, the first portability requirement for this package):
+shipped files name no host repository.
+
+`cli.PACKAGE` is the installed `outsider` package directory (outsider/ in the repo); `cli` is
+outsider/cli.py. "The old skill" is the agent skill's copy inside the source repository's `.github`.
+Audience: maintainers running `pytest`; the test reads the files in the package as installed from this
+repository and needs no setup.
 
 The forbidden names are those of the repositories this package was extracted
 from: the csap repository (customer-service-agent-platform, GitHub org

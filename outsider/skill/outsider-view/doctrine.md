@@ -20,11 +20,11 @@ Its ignorance is the instrument. Context would blunt it.
 - Input: the text of one file and its base name. Not its path, not the
   repository name, not neighbouring files, not this doctrine.
 - The model node has no path grants and no tool grants
-  (`allow_all_paths` and `allow_all_tools` are absent from the graph).
+  (`allow_all_paths` and `allow_all_tools` are absent from the graph, outsider/adapter/graph.yaml, the YAMLGraph file that defines the reader).
 - The graph runs from a fresh temporary directory outside any repository, so
-  the agent CLI cannot load project instructions. A reader who can see the
+  the Copilot CLI that runs the model cannot load project instructions. A reader who can see the
   rulebook is not an outsider.
-- The model is pinned in the graph; the pin is recorded in every report.
+- The model is pinned in that graph; the pin is recorded in every report.
 
 ## Derived verdict
 

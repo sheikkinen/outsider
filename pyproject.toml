@@ -1,3 +1,11 @@
+# Packaging for `outsider`, a command that reads one file as a context-free reader and reports what
+# it could not understand. Audience: maintainers and anyone installing it (see README.md).
+# `outsider.cli:main` is the `main` function of outsider/cli.py, run as the `outsider` command
+# (subcommands: read FILE -> one report; selftest -> run the canaries; count -> PRs with a posted
+# report; install-skill DIR -> copy the agent skill into DIR). A canary's expected verdict is the
+# YES or NO written beforehand in fixtures/EXPECTATIONS.md; doctrine = skill/outsider-view/doctrine.md. Package data shipped: adapter/ (the YAMLGraph
+# graph and the reader's prompt), skill/outsider-view/ (an agent skill and its doctrine) and
+# fixtures/ (canary inputs with pre-written expected verdicts).
 [project]
 name = "outsider"
 version = "0.1.0"

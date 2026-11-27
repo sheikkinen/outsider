@@ -1,3 +1,13 @@
+"""Tests of outsider/cli.py with a fake graph runner. Audience: maintainers running `pytest`.
+derived verdict: YES iff report section 3 has at most 2 items and section 1 contains none of the hedge phrases "does not say", "something called", "not stated", "cannot tell"; otherwise NO.
+marker format: <!-- outsider reader | ts | source | ref | input | model | prompt | tool | verdict | s3 | s4 -->
+Terms: the reader/report/marker/s3/s4/derived verdict are defined in outsider/tools.py;
+`outsider.cli` is outsider/cli.py; the graph is outsider/adapter/graph.yaml.
+`env` is the fixture in tests/conftest.py. `cli.GRAPH` is the packaged graph.yaml; `cli.SELFTEST` maps
+each canary input to its expected verdict. `parse_observation` and `derived_verdict` are from
+outsider/tools.py; s3/s4 are the section 3 and 4 item counts. doctrine.md is outsider/skill/outsider-view/doctrine.md.
+"""
+
 from __future__ import annotations
 
 from pathlib import Path

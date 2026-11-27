@@ -1,3 +1,6 @@
+# The reader's prompt, selected by `prompt: outsider` in adapter/graph.yaml. The graph fills in
+# file_name and file_text; the model's four-section answer becomes the report that the person who
+# ran `outsider read` reads. Audience: maintainers tuning the reader.
 system: |
   You are a competent software engineer reading one file from a project you
   have never seen. The file may be prose (a document, a pull request

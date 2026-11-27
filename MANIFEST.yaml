@@ -5,6 +5,28 @@
 #   verdict rule: YES iff section 3 has <= 2 items and section 1 has no hedge phrase.
 #   hedge list: "does not say", "something called", "not stated", "cannot tell".
 #   caps 8/10: maximum items in report sections 3 and 4.
+#   section 1 / section 3: sections of the report the reader writes; section 1 is its summary of
+#     the file, section 3 the quoted words it could not understand (an item = one quoted phrase
+#     with a question). All four sections are listed in README.md.
+#   skill doctrine: outsider/skill/outsider-view/doctrine.md, the contract for the reader: what the
+#     reader may see (one file's text and base name), how the verdict is derived, fail-closed parsing,
+#     the marker line, and what the tool is not (advisory, never a gate).
+#   FR-995, FR-1004, NC-598, NC-599: feature requests in the source repositories. As far as this
+#     package records: FR-995 defined the reader, its verdict rule and positive canary; FR-1004 the
+#     current marker format; NC-598/599 the csap bundle this was copied from. Their full text is not
+#     copied here; nothing in this package depends on it.
+#   revision 3: the third revision of fixtures/EXPECTATIONS.md, which made the prompt kind-neutral
+#     (any file, not only PRs) and added the two code canaries.
+#   marker fields input / prompt: SHA-256 digests of the file text that was read and of the reader's
+#     prompt, so a report can be tied to exactly what produced it.
+#   same lock: one lock file in the output directory; a second run there refuses to start while
+#     another holds it, so only one run writes at a time.
+#   clean child dir: each run's model process starts in a fresh, empty temporary directory, so it
+#     cannot pick up project instructions.
+#   Audience: engineers who want to check how understandable a file is to someone without context.
+#   This file is a record for people; no code reads it.
+#   To install and run the package, see README.md.
+#   count: the `outsider count` command, which counts pull requests that have a posted report.
 #   s3, s4: the item counts of sections 3 and 4, recorded in the marker.
 #   verify by artifact: the report file and its marker are validated; the child exit code is ignored.
 #   canaries: fixture inputs whose expected verdicts are written before each run (fixtures/EXPECTATIONS.md).

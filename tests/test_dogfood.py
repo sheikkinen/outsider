@@ -1,7 +1,12 @@
 """Acceptance test: the outsider reads every file of its own repository.
 
 Live: calls the real model once per file. Deselected by default; run with
-`pytest -m live`. Canary inputs are excluded (the selftest reads them).
+`pytest -m live`. Canary inputs are excluded: they are the fixtures in outsider/fixtures/ whose expected
+verdicts were written beforehand, and `outsider selftest` (outsider/cli.py) reads them instead.
+Audience: maintainers; run it when you want the acceptance result recorded in README.md.
+OUTSIDER_EXECUTION is a sentinel variable the CLI sets for its graph process; it is removed here so the
+CLI runs normally. parse_observation and derived_verdict are from outsider/tools.py; s3/s4 are the item
+counts of report sections 3 and 4.
 """
 
 from __future__ import annotations

@@ -1,6 +1,12 @@
 """Typed report boundary, derived verdict and observation marker.
 
-Ported from the reader tests of feature request NC-598 in the csap repository.
+Ported from the reader tests of the csap repository this package was copied from. The tested module
+`outsider.tools` is outsider/tools.py (report parser, verdict rule, marker). Downstream, the marker is read back
+by outsider/gh.py to count pull requests that have a posted report. Prompt content beyond the
+headings is in adapter/prompts/outsider.yaml. Audience: maintainers running `pytest`.
+MARKER_FIELDS is the ordered list of fields every marker must carry; `ref` is the git blob SHA of the
+file (or the PR head SHA); prompt_digest is the SHA-256 of the reader's prompt text; `outsider_result`
+is the graph state key holding the model's raw text, which finalize_report turns into the report.
 """
 
 from __future__ import annotations

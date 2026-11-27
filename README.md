@@ -68,7 +68,7 @@ version, counts) before it is accepted.
 | `outsider/gh.py` | optional GitHub source and sink (fetch PR, post comment, count) |
 | `outsider/adapter/graph.yaml` | YAMLGraph graph: read file → model → validate and write report |
 | `outsider/adapter/prompts/outsider.yaml` | the reader's prompt |
-| `outsider/skill/outsider-view/` | agent skill (`SKILL.md`) and its contract (`doctrine.md`) |
+| `outsider/skill/outsider-view/` | agent skill (`SKILL.md`) and its contract (`doctrine.md`: what the reader may see, how the verdict is derived, what the tool is not) |
 | `outsider/fixtures/` | canary inputs and their expectations, written before each run |
 | `MANIFEST.yaml` | where this came from and what changed |
 
@@ -85,43 +85,43 @@ The live run calls the model once per file (about 20 s each).
 
 The acceptance test runs `outsider read` once on every file of this
 repository except the canary inputs (the selftest covers those). Every run
-must produce a valid report; any rejected model text fails it. The results
-are below.
+must produce a valid report; any rejected model text fails it.
 
-Run 2026-11-27T11:05–11:10Z, `gpt-6.2-sol`, package 0.1.0 at commit
-`a066410`: **18 of 18 files produced a valid report; acceptance test passed.**
-One run per file. Glosses were added afterwards and nothing was rerun.
+**Baseline** (2026-11-27, `gpt-6.2-sol`, package 0.1.0): 18 of 18 valid
+reports, acceptance test passed; 2 files YES, 16 NO.
 
-| File | Verdict | s3 | s4 | Section-3 disposition |
-|---|---|---|---|---|
-| `.gitignore` | NO | 1 | 2 | glossed: what writes `outsider-reports/` |
-| `MANIFEST.yaml` | NO | 8 | 4 | all 8 glossed in a header glossary (ids, rule, hedges, caps, s3/s4, canaries) |
-| `README.md` | YES | 1 | 3 | accepted: `doctrine.md` (A) |
-| `outsider/__init__.py` | YES | 1 | 2 | accepted: "context-free reader" is the package's definition, explained in README |
-| `outsider/adapter/graph.yaml` | NO | 5 | 6 | accepted: prompt, `outsider.cli`, `outsider.tools`, step functions (A) |
-| `outsider/adapter/prompts/outsider.yaml` | NO | 0 | 2 | nothing to gloss; NO came from a hedge in section 1 |
-| `outsider/cli.py` | NO | 8 | 3 | accepted: verdict, s3/s4, graph, prompt, parser, skill (A) |
-| `outsider/gh.py` | NO | 4 | 4 | glossed `PLACEHOLDER` at its definition; rest accepted (A) |
-| `outsider/skill/outsider-view/SKILL.md` | YES | 1 | 5 | accepted: `doctrine.md` (A) |
-| `outsider/skill/outsider-view/doctrine.md` | NO | 1 | 3 | accepted: "the graph" (A) |
-| `outsider/tools.py` | NO | 2 | 4 | accepted: `outsider_result`, `yamlgraph` (A); NO came from a hedge |
-| `pyproject.toml` | NO | 6 | 5 | accepted: package-data globs and entry point (A) |
-| `tests/conftest.py` | NO | 4 | 3 | accepted (A, B) |
-| `tests/test_cli.py` | NO | 6 | 5 | accepted (A, B) |
-| `tests/test_dogfood.py` | NO | 7 | 3 | accepted (A) |
-| `tests/test_gh.py` | NO | 7 | 4 | accepted (A, B) |
-| `tests/test_portability.py` | NO | 8 | 4 | all 8 glossed in the docstring (AC-1, the forbidden host names) |
-| `tests/test_tools.py` | NO | 4 | 3 | glossed "csap NC-598"; rest accepted (A) |
+**Improvement loop** (same day): for each file, read the reader's section-3
+items, add an in-file explanation of every real gap (comments, docstrings and
+glossary entries only; no behavior changed), and run the reader again; at most
+5 rounds per file, stopping a file at its first YES. Result: every file
+reached YES within 5 rounds.
 
-Accepted categories:
+| Round of first YES | Files |
+|---|---|
+| 1 (no change needed) | `SKILL.md`, `doctrine.md`, `outsider/__init__.py` |
+| 2 | `prompts/outsider.yaml`, `gh.py`, `tools.py`, `test_dogfood.py`, `test_portability.py` |
+| 3 | `MANIFEST.yaml`, `.gitignore`, `pyproject.toml`, `cli.py`, `test_cli.py` |
+| 4 | `README.md`, `graph.yaml`, `conftest.py`, `test_gh.py` |
+| 5 | `test_tools.py` |
 
-- **A — defined in a sibling file.** A file read alone cannot see its imports,
-  its graph or its companion doctrine. The name is defined in the file listed
-  under Layout. Copying those definitions into every file would only duplicate
-  them.
-- **B — test fixture.** `env`, `VALID_REPORT`, `record.json` and the `FAKE_*`
-  variables are defined in `tests/conftest.py`.
+**Confirmation run** on the final files (one run each): 18 of 18 valid
+reports, acceptance test passed; **11 YES, 7 NO**. The NO files were
+`outsider/__init__.py`, `gh.py`, `doctrine.md`, `pyproject.toml`,
+`test_cli.py`, `test_dogfood.py` and `test_tools.py`, each with 0 to 4
+section-3 items or a hedge.
 
-What this shows: the reader works on code, config and prose. On code it
-mostly flags cross-module names. On prose it flags genuinely opaque project
-identifiers, which is the case the MANIFEST and portability glosses fixed.
+What this shows:
+
+- The reader finds real gaps, and filling them moves files from NO to YES:
+  YES went from 2 of 18 to 11 of 18 on identical runs (one per file).
+- It is not stable. All seven NO files in the confirmation run had reached YES
+  earlier, most with no edit since (two of them, `outsider/__init__.py` and
+  `doctrine.md`, were YES in round 1), and the items it flags change from run to
+  run. A single YES is weak evidence and a single NO is advice, not a defect.
+- What it flags in code is mostly cross-module names and unexplained
+  abbreviations. Adding a short header to each file (who it is for, the few terms
+  it uses, where the rest is defined) removed most of them; this copies a little
+  definition text into several files on purpose, since each file is read alone.
+- One of my own glosses was wrong (it said a function stored a value that it in
+  fact reads); the reader caught it as a contradiction in a later round.
+  Explanations added to please the reader still need a human check.
