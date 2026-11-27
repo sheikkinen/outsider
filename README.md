@@ -62,6 +62,17 @@ report is written; the command exits 1. The written report is also checked
 against the run that produced it (file digest, model, prompt digest,
 version, counts) before it is accepted.
 
+## Terms
+
+- **reader** — the language model, run through the Copilot CLI by the graph, that sees one file's text.
+- **report** — the reader's four-section answer, written as a Markdown file (see "What a report says").
+- **marker** — the one HTML-comment line in a report: `ts | source | ref | input | model | prompt | tool | verdict | s3 | s4`.
+- **s3, s4** — how many items sections 3 and 4 of the report have.
+- **derived verdict** — YES or NO computed in code from the report, never taken from the model.
+- **observation** — a marker parsed back into a typed record; a posted PR comment that carries one is the durable record of that PR.
+- **the graph** — `outsider/adapter/graph.yaml`, a YAMLGraph workflow (YAMLGraph is the Python graph-runner library this package depends on).
+- **canary** — a fixture input whose expected verdict was written down before it was run; `outsider selftest` checks them.
+
 ## Layout
 
 | Path | What it is |

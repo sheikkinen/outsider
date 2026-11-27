@@ -5,27 +5,11 @@ repository, so the Copilot CLI cannot load project instructions, and the
 model node has no path or tool grants. A run is verified by its artifact and
 its marker, never by the child's exit code.
 
-Audience: maintainers of this package and engineers who run `outsider read` on a file and read the report it writes.
-Entry point: `main` (installed as the `outsider` command; see pyproject.toml). Subcommands: read,
-selftest, count, install-skill. `--full` is a flag of the `yamlgraph graph run` command the CLI starts; it
-makes the run report all node states. pr-591*.md fixtures are canary pull-request descriptions.
-  derived verdict: YES iff report section 3 has at most 2 items and section 1 contains none of the hedge phrases "does not say", "something called", "not stated", "cannot tell"; otherwise NO.
-  parse_report: tools.parse_report accepts text with the four section headings once each, in order, with
-  the item caps; anything else is rejected and no report is written.
-  observed_prs (outsider/gh.py): the PRs that have a posted report whose marker names them.
-  outsider-view: the agent skill in outsider/skill/outsider-view/, telling an agent how to run `outsider`.
-Terms used across this package (defined in outsider/tools.py unless noted):
-  reader      the language model, run through the Copilot CLI by the graph, that sees one file's text.
-  report      the reader's four-section answer, written as a Markdown file.
-  marker      the one HTML-comment line in a report: source, ref, digests, model, verdict, s3, s4.
-  s3, s4      how many items sections 3 and 4 of the report have.
-  derived verdict  YES or NO computed in code from the report (tools.derive_verdict), never taken from the model.
-  observation the marker parsed back into a typed record (tools.Observation; tools.parse_observation).
-  the graph   outsider/adapter/graph.yaml, a YAMLGraph workflow (YAMLGraph is the Python graph-runner library this package depends on).
-  selftest    `outsider selftest` reads the canaries in outsider/fixtures/ and compares each derived
-              verdict with the one written beforehand in fixtures/EXPECTATIONS.md (SELFTEST here).
-  canary      a fixture input whose expected verdict was written before it was run.
-  graph.yaml  see the graph; it pins the model.
+Audience: maintainers, and engineers who run `outsider read FILE` and read the report it writes.
+Entry point: `main`, installed as the `outsider` command (see pyproject.toml); subcommands read,
+selftest, count and install-skill. Terms (reader, report, marker, s3/s4, derived verdict, canary,
+the graph) are defined in README.md under "Terms". `--full` below is a `yamlgraph graph run` flag
+(show full output without truncation). SELFTEST maps each canary input to its expected verdict.
 """
 
 from __future__ import annotations
