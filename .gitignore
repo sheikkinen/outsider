@@ -1,10 +1,40 @@
+# secrets / local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# virtualenvs
 .venv/
+venv/
+env/
+
+# python bytecode / packaging
 __pycache__/
+*.py[cod]
 *.egg-info/
+*.egg
 build/
 dist/
-# default output directory of the `outsider` command ($OUTSIDER_OUT)
-outsider-reports/
+.eggs/
+
+# tool caches
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# default output directory of the `outsider` command ($OUTSIDER_OUT)
+outsider-reports/
 tmp/
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
